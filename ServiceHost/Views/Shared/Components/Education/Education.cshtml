@@ -1,0 +1,33 @@
+﻿@model List<Resume.Application.Dtos.Education.FilterEducationDto>
+
+<div class="col-12 col-lg-6">
+    <h2 class="title title--h3">
+        <img class="title-icon" src="~/MainSite/assets/icons/icon-education.svg" alt="">
+        تحصیلات
+    </h2>
+    <div class="timeline">
+        <!-- Item -->
+      @foreach (var item in Model)
+        {
+            <article class="timeline__item">
+                <h5 class="title title--h5 timeline__title">@item.UniversityName</h5>
+                <span class="timeline__period">@item.EducationYear</span>
+                <p class="timeline__description">@item.Description </p>
+            </article>
+        }
+
+        <!-- Item -->
+       @*  <article class="timeline__item">
+            <h5 class="title title--h5 timeline__title">آکادمی هنر نیویورک</h5>
+            <span class="timeline__period">1392 — 1393</span>
+            <p class="timeline__description">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. </p>
+        </article>
+
+        <!-- Item -->
+        <article class="timeline__item">
+            <h5 class="title title--h5 timeline__title">دبیرستان هنر و طراحی</h5>
+            <span class="timeline__period">1390 — 1392</span>
+            <p class="timeline__description">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. </p>
+        </article> *@
+    </div>
+</div>

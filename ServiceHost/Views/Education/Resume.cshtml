@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "رزومه من";
+}
+
+  
+<div class="renderBody">
+    <div class="pb-3">
+        <h1 class="title title--h1 title__separate">رزومه</h1>
+    </div>
+    <div class="pb-0">
+        <div class="row">
+            @await Component.InvokeAsync("Education")
+
+            @await Component.InvokeAsync("Experience")
+        </div>
+       
+    </div>
+    <div class="box-inner box-inner--rounded">
+       @await Component.InvokeAsync("Skill")
+    </div>
+
+</div>

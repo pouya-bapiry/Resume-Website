@@ -1,0 +1,106 @@
+﻿@using Resume.Application.Dtos.User
+
+@{
+	UserDetailDto user = ViewData["User"] as UserDetailDto ?? new UserDetailDto();
+}
+
+<aside id="leftsidebar" class="sidebar">
+	<!-- Menu -->
+	<div class="menu">
+		<ul class="list">
+			<li>
+				<div class="sidebar-profile clearfix">
+					<div class="profile-img">
+						<img src="~/uploads/@user.Avatar" alt="profile">
+					</div>
+					<div class="profile-info">
+						<h3>@user.Fullname عزیز، </h3>
+						<p>خوش آمدید !</p>
+					</div>
+				</div>
+			</li>
+			<li class="active">
+				<a href="#" onClick="return false;" class="menu-toggle">
+					<i class="menu-icon ti-home"></i>
+					<span>صفحه اصلی</span>
+				</a>
+				<ul class="ml-menu">
+					<li class="active">
+						<a asp-area="Administration" asp-controller="Home" asp-action="Index">داشبورد</a>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a href="#" onClick="return false;" class="menu-toggle">
+					<i class="menu-icon ti-shopping-cart-full"></i>
+					<span>مدیریت کاربران</span>
+				</a>
+				<ul class="ml-menu">
+					<li>
+						<a asp-area="Administration" asp-controller="User" asp-action="UserList">لیست کاربران</a>
+					</li>
+				</ul>
+			</li>
+
+			<li>
+				<a href="#" onClick="return false;" class="menu-toggle">
+					<i class="menu-icon fas fa-school"></i>
+					<span>مدیریت رزومه</span>
+				</a>
+				<ul class="ml-menu">
+					<li>
+						<a asp-area="Administration" asp-controller="Resume" asp-action="FilterEducations">لیست تحصیلات</a>
+					</li>
+					<li>
+						<a asp-area="Administration" asp-controller="Resume" asp-action="FilterExperience">لیست سابقه کاری</a>
+					</li>
+					<li>
+						<a asp-area="Administration" asp-controller="Resume" asp-action="FilterSkill">لیست مهارت ها</a>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a href="#" onClick="return false;" class="menu-toggle">
+					<i class="menu-icon fas fa-star"></i>
+					<span>مدیریت پروژه ها</span>
+				</a>
+				<ul class="ml-menu">
+					<li>
+						<a asp-area="Administration" asp-controller="Project" asp-action="FilterProject">لیست پروژه ها</a>
+					</li>
+
+				</ul>
+			</li>
+
+			<li>
+				<a href="#" onClick="return false;" class="menu-toggle">
+					<i class="menu-icon fas fa-comment"></i>
+					<span>مدیریت پیام ها</span>
+				</a>
+				<ul class="ml-menu">
+					<li>
+						<a asp-area="Administration" asp-controller="Relation" asp-action="GetAllMessages">لیست پیام ها</a>
+					</li>
+
+				</ul>
+			</li>
+
+			<li>
+				<a href="#" onClick="return false;" class="menu-toggle">
+					<i class="menu-icon fas fa-book"></i>
+					<span>مدیریت مقالات</span>
+				</a>
+				<ul class="ml-menu">
+					<li>
+						<a asp-area="Administration" asp-controller="Blog" asp-action="FilterArticleCategory">لیست دسته بندی مقالات</a>
+					</li>
+					<li>
+						<a asp-area="Administration" asp-controller="Blog" asp-action="FilterArticle">لیست مقالات</a>
+					</li>
+
+				</ul>
+			</li>
+		</ul>
+	</div>
+	<!-- #Menu -->
+</aside>

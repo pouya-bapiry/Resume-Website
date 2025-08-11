@@ -1,0 +1,96 @@
+﻿@model List<Resume.Application.Dtos.User.FilterUserDto>
+
+@{
+    ViewData["Title"] = "لیست کاربران";
+}
+
+
+<div class="block-header">
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <ul class="breadcrumb breadcrumb-style" style="float: right; ">
+                <li class="breadcrumb-item">
+                    <h4 class="page-title">@ViewData["Title"]</h4>
+                </li>
+                <li class="breadcrumb-item bcrumb-1">
+                    <a asp-area="Administration" asp-controller="Home" asp-action="Index">داشبورد</a>
+                </li>
+                <li class="breadcrumb-item bcrumb-2">
+                    <a href="#" onclick="return false;">@ViewData["Title"]</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="col-md-12">
+    <div class="table-responsive m-t-40">
+        <table class="table table-hover">
+            <div class="form-line">
+                <a asp-area="Administration" asp-controller="User" asp-action="CreateUser" type="submit" class="btn btn-success submit m-3">ایجاد کاربر جدید</a>
+            </div>
+            <thead>
+                <tr>
+                    <th class="text-center">ردیف</th>
+                    <th class="text-center">تصویر</th>
+                    <th class="text-center">نام و نام خانوادگی</th>
+                    <th class="text-center">ایمیل</th>
+                    <th class="text-center">تلفن همراه</th>
+                    <th class="text-center">وضعیت</th>
+                    <th class="text-center">تاریخ ایجاد</th>
+                    <th class="text-center">عملیات</th>
+                  
+
+                </tr>
+            </thead>
+            <tbody>
+              @foreach (var user in Model)
+                {
+                    <tr>
+                        <td class="text-center">@user.Id</td>
+                        <td class="text-center">
+                            <img width="50" height="50" src="~/uploads/@user.Avatar" alt="@user.Fullname">
+                        </td>
+                        <td class="text-center">@user.Fullname</td>
+                        <td class="text-center">@user.Email</td>
+                        <td class="text-center">@user.Mobile</td>
+                        @if (!user.IsBlock)
+                        {
+                            <td class="text-center">
+                                <i class="material-icons text-success">check_circle</i>
+                            </td>
+                        }
+                        else
+                        {
+                            <td class="text-center">
+                                <i class="material-icons text-danger">block</i>
+                            </td>
+                        }
+                        <td class="text-center">@user.CreateDate  </td>
+
+                        <td class="text-center">
+                            <a asp-area="Administration" asp-controller="User" asp-action="EditUser" asp-route-id="@user.Id" class="btn btn-warning">
+                                <i class="material-icons">mode_edit</i>
+                            </a>
+                            @if (!user.IsBlock)
+                            {
+                                <a asp-area="Administration" asp-controller="User" asp-action="UnBlockUser" asp-route-id="@user.Id" class="btn btn-danger">
+                                    <i class="material-icons">block</i>
+                                </a>
+                            }
+                            else
+                            {
+                                <a asp-area="Administration" asp-controller="User" asp-action="BlockUser" asp-route-id="@user.Id" class="btn btn-success">
+                                    <i class="material-icons">check_circle</i>
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+

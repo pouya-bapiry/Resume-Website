@@ -1,0 +1,38 @@
+﻿@model Resume.Application.Dtos.Relation.CreateRelationDto
+
+
+@{
+    ViewData["Title"] = "تماس با من";
+}
+<div class="pb-2">
+    <h1 class="title title--h1 title__separate">تماس با من</h1>
+</div>
+<h2 class="title title--h3">فرم تماس با من</h2>
+<form asp-controller="Home" asp-action="CreateNewMessage" method="post" class="contact-form" data-toggle="validator" novalidate="true">
+    <div class="row">
+        <div class="form-group col-12 col-md-6">
+            <i class="font-icon icon-user"></i>
+            <input asp-for="Fullname" type="text" class="input input__icon form-control"   placeholder="نام و نام خانوادگی" required="required" autocomplete="on" oninvalid="setCustomValidity('لطفا نام و نام خانوادگی خود را وارد کنید.')" onkeyup="setCustomValidity('')" >
+            <div class="help-block with-errors"></div>
+        </div>
+        <div class="form-group col-12 col-md-6">
+            <i class="font-icon icon-envelope"></i>
+            <input asp-for="Email" type="email" class="input input__icon form-control"   placeholder="آدرس ایمیل (اختیاری)"  autocomplete="on" oninvalid="setCustomValidity('ایمیل نادرست است.')" onkeyup="setCustomValidity('')">
+            <div class="help-block with-errors"></div>
+        </div>
+        <div class="form-group col-12 col-md-12">
+            <textarea asp-for="Message" class="textarea form-control"   placeholder="پیام ..." rows="4" required="required" oninvalid="setCustomValidity('لطفا پیام خود را وارد کنید.')" onkeyup="setCustomValidity('')" tabindex="1" style="overflow: hidden; overflow-wrap: break-word; height: 120px; outline: none;" ></textarea>
+            <div class="help-block with-errors"></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-md-6 order-2 order-md-1 text-center text-md-left">
+            <div id="validator-contact" class="hidden"></div>
+        </div>
+        <div class="col-12 col-md-6 order-1 order-md-2 text-left">
+            <button type="submit" class="btn disabled">
+                <i class="font-icon icon-send"></i> ارسال پیام
+            </button>
+        </div>
+    </div>
+</form>

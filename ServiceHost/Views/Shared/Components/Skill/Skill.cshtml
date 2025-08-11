@@ -1,0 +1,22 @@
+﻿@model List<Resume.Application.Dtos.Skill.FilterSkillDto>
+
+<div class="row">
+	<div class="col-12 col-lg-12 mt-4 mt-lg-0">
+		<h2 class="title title--h3">مهارت های کدنویسی</h2>
+		<div class="box box__second">
+			<!-- Progress -->
+			@foreach (var item in Model)
+			{
+
+				<div class="progress">
+					<div class="progress-bar" role="progressbar" aria-valuenow="@item.SkillPercent" aria-valuemin="0" aria-valuemax="100" style="width: 70%; z-index: 2;">
+						<div class="progress-text"><span>@item.SkillTitle</span><span>@item.SkillPercent</span></div>
+					</div>
+					<div class="progress-text"><span>WordPress</span></div>
+				</div>
+			}
+
+
+		</div>
+	</div>
+</div>

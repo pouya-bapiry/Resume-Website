@@ -1,0 +1,22 @@
+﻿@model List<Resume.Application.Dtos.Experience.FilterExperienceDto>
+
+
+<div class="col-12 col-lg-6">
+    <h2 class="title title--h3">
+        <img class="title-icon" src="~/MainSite/assets/icons/icon-experience.svg" alt="">
+        سوابق شغلی
+    </h2>
+    <div class="timeline">
+        <!-- Item -->
+       @foreach (var item in Model)
+        {
+            <article class="timeline__item">
+                <h5 class="title title--h5 timeline__title">@item.CompanyName</h5>
+                <span class="timeline__period">@item.JobStartDate - @item.JobEndDate </span>
+                <p class="timeline__description">@item.Description</p>
+            </article>
+        }
+
+        
+    </div>
+</div>

@@ -1,0 +1,27 @@
+﻿@model Resume.Application.Dtos.Blog.Article.FilterArticleDto
+
+
+@{
+    ViewData["Title"] = $" نمایش مقاله : {ViewBag.ArticleCategoryTitle}";
+}
+
+
+
+<div class="header-post__date">@Model.CreateDate</div>
+
+<h1 class="title title--h1">@Model.ArticleTitle</h1>
+
+<div class="header-post__image-wrap">
+    <img class="cover ls-is-cached lazyloaded" src="~/uploads/@Model.ArticleImage" alt="@Model.ArticleTitle" title="@Model.ArticleTitle">
+</div>
+
+<h3 class="title title--h3">
+    @Model.ShortDescription
+</h3>
+
+<div class="caption-post">
+    <p>
+        @Model.Description
+    </p>
+   
+</div>

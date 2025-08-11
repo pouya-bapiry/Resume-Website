@@ -1,0 +1,48 @@
+﻿@model List<Resume.Application.Dtos.Project.FilterProjectDto>
+@{
+    ViewData["Title"] = "نمونه کار ها";
+}
+
+
+
+<div class="pb-2">
+    <h1 class="title title--h1 title__separate">نمونه کار ها</h1>
+</div>
+<div class="pb-0">
+    <!-- Filter -->
+    <div class="select">
+        <span class="placeholder">انتخاب دسته بندی</span>
+        <ul class="filter">
+            <li class="filter__item">دسته بندی </li>
+            <li class="filter__item active" data-filter="*"><a class="filter__link active" href="#filter">همه</a></li>
+            <li class="filter__item" data-filter=".category-concept">
+                <a class="filter__link" href="#filter">مفهوم</a>
+            </li>
+            <li class="filter__item" data-filter=".category-design">
+                <a class="filter__link" href="#filter">طراحی</a>
+            </li>
+            <li class="filter__item" data-filter=".category-life"><a class="filter__link" href="#filter">زندگی</a></li>
+        </ul>
+        <input type="hidden" name="changemetoo">
+    </div>
+
+    <!-- Content -->
+    <div class="gallery-grid js-masonry js-filter-container" style="position: relative; height: 766.782px;">
+        <div class="gutter-sizer" style="position: absolute; left: 0px; top: 0px;"></div>
+        <!-- Item 1 -->
+        @foreach (var item in Model)
+        {
+            <figure class="gallery-grid__item category-concept" style="position: absolute; left: 0%; top: 0px;">
+                <div class="gallery-grid__image-wrap">
+                    <img class="gallery-grid__image cover ls-is-cached lazyloaded medium-zoom-image" src="~/uploads/@item.ProjectImage" data-zoom="" alt="">
+                </div>
+                <figcaption class="gallery-grid__caption">
+                    <h4 class="title gallery-grid__title">@item.ProjectTitle</h4>
+                    <span class="gallery-grid__category">@item.Description</span>
+                </figcaption>
+            </figure>
+        }
+
+
+    </div>
+</div>

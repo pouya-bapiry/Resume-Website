@@ -1,0 +1,53 @@
+﻿@model Resume.Application.Dtos.User.UserDetailDto
+
+
+
+
+<aside class="col-12 col-md-12 col-xl-3">
+	<div class="sidebar box shadow pb-0 sticky-column">
+		<div class="avatar avatar--180  rounded-right" viewBox="0 0 188 188">
+			<img src="~/uploads/@Model.Avatar" class="avatar__box rounded-right">
+			@* <img src="~/MainSite/assets/img/avatar-1.jpg" height="100%" width="100%"> *@
+
+		</div>
+
+		<div class="text-center">
+			<h3 class="title title--h3 sidebar__user-name">@Model.Fullname</h3>
+			<div class="badge badge--gray">@Model.Description</div>
+
+			<!-- Social -->
+			@* <div class="social">
+				<a class="social__link" href="https://www.facebook.com/"><i class="font-icon icon-fa"></i></a>
+				<a class="social__link" href="https://x.com/pouya_bapiry?t=3wPKIL68qJrzhaiFzOPiFg&s=09"><i class="font-icon icon-twitter"></i></a>
+				<a class="social__link" href="https://www.linkedin.com/"><i class="font-icon icon-instagram"></i></a>
+			</div> *@
+		</div>
+
+		<div class="sidebar__info box-inner box-inner--rounded">
+			<ul class="contacts-block">
+				<li class="contacts-block__item" data-toggle="tooltip" data-placement="top" title="تاریخ تولد">
+					<i class="font-icon icon-calendar"></i>@Model.BirthDate
+				</li>
+				<li class="contacts-block__item" data-toggle="tooltip" data-placement="top" title="آدرس">
+					<i class="font-icon icon-location"></i>@Model.BirthPlace
+				</li>
+				<li class="contacts-block__item" data-toggle="tooltip" data-placement="top" title="ایمیل">
+					<a href="https://pouyabapiry83@gmail.com" target="_blank"><i class="font-icon icon-envelope"></i><span class="__cf_email__" data-cfemail="2e4b564f435e424b6e434f4742004d4143">pouyabapiry83@gmail.com</span></a>
+				</li>
+				<li class="contacts-block__item" data-toggle="tooltip" data-placement="top" title="تلفن">
+					<i class="font-icon icon-phone"></i>@Model.Mobile
+				</li>
+				<li class="contacts-block__item" data-toggle="tooltip" data-placement="top" title="اینستاگرام">
+					<a href="https://www.instagram.com/pouya.bapiry?igsh=MTk4Y21oZ21rZHJ4bA==" target="_blank"><i class="font-icon icon-instagram"></i>Instagram</a>
+				</li>
+				<li class="contacts-block__item" data-toggle="tooltip" data-placement="top" title="توییتر">
+					<a href="https://x.com/pouya_bapiry" target="_blank">
+						<i class="font-icon icon-twitter"></i>Twitter
+					</a>
+				</li>
+			</ul>
+
+			@* <a class="btn btn--blue-gradient" href="#"><i class="font-icon icon-download"></i> دانلود رزومه</a> *@
+		</div>
+	</div>
+</aside>

@@ -1,0 +1,161 @@
+﻿ @model Resume.Application.Dtos.User.EditUserDto
+
+@{
+    ViewData["Title"] = $"ویرایش کاربر : {ViewBag.Fullname}";
+}
+
+<div class="block-header">
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <ul class="breadcrumb breadcrumb-style" style="float: right; ">
+                <li class="breadcrumb-item">
+                    <h4 class="page-title">@ViewData["Title"]</h4>
+                </li>
+                <li class="breadcrumb-item bcrumb-1">
+                    <a asp-area="Administration" asp-controller="Home" asp-action="Index">داشبورد</a>
+                </li>
+                <li class="breadcrumb-item bcrumb-2">
+                    <a href="#" onclick="return false;">@ViewData["Title"]</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="card p-5">
+    <h2 class="card-inside-title" style="font-size : 22px; margin-top : 15px; margin-bottom:25px;">فرم @ViewData["Title"]</h2>
+    <form asp-area="Administration"  asp-controller="User" asp-action="EditUser" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id">
+        <input type="hidden" asp-for="PasswordSalt">
+        <div class="row clearfix">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <div class="form-line">
+                        <input type="text" asp-for="Fullname" class="form-control mb-4" placeholder="نام و نام خانوادگی">
+                        <span class="text-warning" asp-validation-for="Fullname"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <div class="form-line">
+                        <input type="text" asp-for="Mobile" class="form-control mb-4" placeholder="شماره همراه">
+                        <span class="text-warning" asp-validation-for="Mobile"></span>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <div class="form-line">
+                        <input type="text" asp-for="Email" class="form-control mb-4" placeholder="ایمیل">
+                        <span class="text-warning" asp-validation-for="Email"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row clearfix">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <div class="form-line">
+                        <input type="text" asp-for="BirthDate" class="form-control mb-4" placeholder="تاریخ تولد">
+                        <span class="text-warning" asp-validation-for="BirthDate"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <div class="form-line">
+                        <input type="text" asp-for="BirthPlace" class="form-control mb-4" placeholder="محل تولد ">
+                        <span class="text-warning" asp-validation-for="BirthPlace"></span>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <div class="form-line">
+                        <input type="text" asp-for="Description" class="form-control mb-4" placeholder="توضیحات">
+                        <span class="text-warning" asp-validation-for="Description"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row clearfix">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <div class="form-line">
+                        <input type="text" asp-for="Twitter" class="form-control mb-4" placeholder="توییتر (الزامی نیست)">
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <div class="form-line">
+                        <input type="text" asp-for="Instagram" class="form-control mb-4" placeholder="اینستاگرام (الزامی نیست) ">
+
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="row clearfix">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <div class="form-line">
+                        <input type="password" asp-for="Password" class="form-control mb-4" placeholder="رمز عبور">
+                        <span class="text-warning" asp-validation-for="Password"></span>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <div class="form-line">
+                        <input type="password" asp-for="ConfirmPassword" class="form-control mb-4" placeholder="تکرار رمز عبور">
+                        <span class="text-warning" asp-validation-for="ConfirmPassword"></span>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row clearfix">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <div class="form-line">
+                        <p>
+                            <label>
+                                <input asp-for="IsBlock" disabled="disabled" type="checkbox" checked="checked" >
+                                <span>بلاک شده / نشده؟</span>
+                            </label>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <div class="form-line">
+                        <div class="file-field input-field">
+                            <div class="btn">
+                                <span>آپلود تصویر آواتار</span>
+                                <input asp-for="Avatar" type="file" multiple="">
+                            </div>
+                            <div class="file-path-wrapper">
+                                <input  class="file-path validate" type="text" placeholder="یک فایل را آپلود کنید">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-success btn-block w-25" type="submit">ثبت اطلاعات</button>
+        </div>
+    </form>
+</div>
+
+
+
+
