@@ -25,15 +25,15 @@ namespace ServiceHost.Configuration
 
             #region General Services
 
-            services.AddTransient<IUserService, UserService>();
-            services.AddTransient<IPasswordHasher, PasswordHasher>();
-            services.AddTransient<IEducationService, EducationService>();
-            services.AddTransient<IExperienceService, ExperinceService>();
-            services.AddTransient<ISkillService, SkillService>();
-            services.AddTransient<IContactService, ContactService>();
-            services.AddTransient<IProjectService, ProjectService>();
-            services.AddTransient<IRelationService, RelationService>();
-            services.AddTransient<IBlogService, BlogService>();
+            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IPasswordHasher, PasswordHasher>();
+            services.AddScoped<IEducationService, EducationService>();
+            services.AddScoped<IExperienceService, ExperinceService>();
+            services.AddScoped<ISkillService, SkillService>();
+            services.AddScoped<IContactService, ContactService>();
+            services.AddScoped<IProjectService, ProjectService>();
+            services.AddScoped<IRelationService, RelationService>();
+            services.AddScoped<IBlogService, BlogService>();
             
             #endregion
         }

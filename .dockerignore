@@ -1,0 +1,12 @@
+**/.dockerignore
+**/bin
+**/appsetting.Deveploment.json
+**/*.sln
+**/Dockerfile*
+**/Properties
+**/obj
+
+
+
+
+

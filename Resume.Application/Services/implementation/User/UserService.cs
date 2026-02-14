@@ -81,10 +81,10 @@ namespace Resume.Application.Services.implementation
 
 
             }
-            
-            
-                return CreateUserResult.DuplicateMobile;
-            
+
+
+            return CreateUserResult.DuplicateMobile;
+
         }
         #endregion
 

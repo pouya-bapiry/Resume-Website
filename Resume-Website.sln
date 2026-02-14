@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.12.35527.113
+# Visual Studio Version 18
+VisualStudioVersion = 18.1.11312.151
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "01-Resume.Domain", "01-Resume.Domain", "{272F4672-0F52-41DE-B3F2-647876AEDC8B}"
 EndProject
@@ -41,5 +41,8 @@ Global
 		{C4907222-2362-4067-B1D7-5DE8BC5F22A5} = {272F4672-0F52-41DE-B3F2-647876AEDC8B}
 		{278115EB-41B5-453C-91DA-795A0060D2B9} = {B7E8466F-AE75-4006-9B5B-0B07A1823996}
 		{AD2C3C3B-8F4B-4049-9824-56B44FD8323E} = {616F79B5-07A4-4E0F-ABA7-4CEECFC799AD}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {50047A27-5E43-4B79-BBAF-E6B2A2CDB53B}
 	EndGlobalSection
 EndGlobal

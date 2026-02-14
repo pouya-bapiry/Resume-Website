@@ -1,0 +1,6 @@
+services:
+  servicehost:
+    image: ${DOCKER_REGISTRY-}servicehost
+    build:
+      context: .
+      dockerfile: ServiceHost/Dockerfile
